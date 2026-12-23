@@ -128,19 +128,19 @@ endif
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXE_OUTPUTS += \
-Example_2806xAdcSoc.out 
+M2_v3.out 
 
 EXE_OUTPUTS__QUOTED += \
-"Example_2806xAdcSoc.out" 
+"M2_v3.out" 
 
 
 # All Target
-all: Example_2806xAdcSoc.out
+all: M2_v3.out
 
 # Tool invocations
-Example_2806xAdcSoc.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
+M2_v3.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 	@echo 'C2000 Linker - building target: "$@"'
-	"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --define=_DEBUG --define=LARGE_MODEL -g --diag_suppress=10063 --diag_warning=225 --issue_remarks --verbose_diagnostics --quiet --abi=coffabi -z -m"Example_2806xAdcSoc.map" --stack_size=0x200 --warn_sections -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/lib" -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include" -i"D:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/lib" --priority --reread_libs --issue_remarks --verbose_diagnostics --xml_link_info="Example_2806xAdcSoc_linkInfo.xml" --entry_point=code_start --rom_model -o "Example_2806xAdcSoc.out" $(ORDERED_OBJS)
+	"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --define=_DEBUG --define=LARGE_MODEL -g --diag_suppress=10063 --diag_warning=225 --issue_remarks --verbose_diagnostics --quiet --abi=coffabi -z -m"M2_v3.map" --stack_size=0x200 --warn_sections -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/lib" -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include" -i"D:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/lib" --priority --reread_libs --issue_remarks --verbose_diagnostics --xml_link_info="M2_v3_linkInfo.xml" --entry_point=code_start --rom_model -o "M2_v3.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 

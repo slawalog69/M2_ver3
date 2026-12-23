@@ -4,12 +4,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Example_2806xAdcSoc",
+      "name": "M2_v3",
       "type": "ccs-debug",
       "request": "launch",
       "projectInfo": {
-        "name": "Example_2806xAdcSoc",
-        "resourceId": "/Example_2806xAdcSoc"
+        "name": "M2_v3",
+        "resourceId": "/M2_v3"
       }
     }
   ]
