@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?ccsproject version="1.0"?>
+<projectOptions>
+	<deviceFamily value="C2000"/>
+	<isTargetManual value="false"/>
+	<connection value="common/targetdb/connections/TIXDS100v2_Connection.xml"/>
+	<activeTargetConfiguration value="targetConfigs/TMS320F28062.ccxml"/>
+	<isTargetConfigurationManual value="false"/>
+	<convertedVirtualResources value="28069_RAM_lnk.cmd::(type=1;location=INSTALLROOT_F2806x/common/cmd/28069_RAM_lnk.cmd;),F2806x_Adc.c::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_Adc.c;),F2806x_CodeStartBranch.asm::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_CodeStartBranch.asm;),F2806x_DefaultIsr.c::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_DefaultIsr.c;),F2806x_GlobalVariableDefs.c::(type=1;location=INSTALLROOT_F2806x/headers/source/F2806x_GlobalVariableDefs.c;),F2806x_Headers_nonBIOS.cmd::(type=1;location=INSTALLROOT_F2806x/headers/cmd/F2806x_Headers_nonBIOS.cmd;),F2806x_PieCtrl.c::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_PieCtrl.c;),F2806x_PieVect.c::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_PieVect.c;),F2806x_SysCtrl.c::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_SysCtrl.c;),F2806x_usDelay.asm::(type=1;location=INSTALLROOT_F2806x/common/source/F2806x_usDelay.asm;)"/>
+</projectOptions>
