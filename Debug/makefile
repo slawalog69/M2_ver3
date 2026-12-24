@@ -12,7 +12,9 @@ GEN_CMDS__FLAG :=
 ORDERED_OBJS += \
 -lrts2800_fpu32_fast_supplement.lib \
 -lrts2800_fpu32.lib \
-"./src/maiFile.obj" \
+"./src/app_adc.obj" \
+"./src/gpio_app.obj" \
+"./src/mainFile.obj" \
 "./std_drv/F2806x_Adc.obj" \
 "./std_drv/F2806x_CodeStartBranch.obj" \
 "./std_drv/F2806x_DefaultIsr.obj" \
@@ -147,8 +149,8 @@ M2_v3.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 # Other Targets
 clean:
 	-$(RM) $(EXE_OUTPUTS__QUOTED)
-	-$(RM) "src\maiFile.obj" "std_drv\F2806x_Adc.obj" "std_drv\F2806x_CodeStartBranch.obj" "std_drv\F2806x_DefaultIsr.obj" "std_drv\F2806x_GlobalVariableDefs.obj" "std_drv\F2806x_PieCtrl.obj" "std_drv\F2806x_PieVect.obj" "std_drv\F2806x_SysCtrl.obj" "std_drv\F2806x_usDelay.obj" 
-	-$(RM) "src\maiFile.d" "std_drv\F2806x_Adc.d" "std_drv\F2806x_DefaultIsr.d" "std_drv\F2806x_GlobalVariableDefs.d" "std_drv\F2806x_PieCtrl.d" "std_drv\F2806x_PieVect.d" "std_drv\F2806x_SysCtrl.d" 
+	-$(RM) "src\app_adc.obj" "src\gpio_app.obj" "src\mainFile.obj" "std_drv\F2806x_Adc.obj" "std_drv\F2806x_CodeStartBranch.obj" "std_drv\F2806x_DefaultIsr.obj" "std_drv\F2806x_GlobalVariableDefs.obj" "std_drv\F2806x_PieCtrl.obj" "std_drv\F2806x_PieVect.obj" "std_drv\F2806x_SysCtrl.obj" "std_drv\F2806x_usDelay.obj" 
+	-$(RM) "src\app_adc.d" "src\gpio_app.d" "src\mainFile.d" "std_drv\F2806x_Adc.d" "std_drv\F2806x_DefaultIsr.d" "std_drv\F2806x_GlobalVariableDefs.d" "std_drv\F2806x_PieCtrl.d" "std_drv\F2806x_PieVect.d" "std_drv\F2806x_SysCtrl.d" 
 	-$(RM) "std_drv\F2806x_CodeStartBranch.d" "std_drv\F2806x_usDelay.d" 
 	-@echo ' '
 
