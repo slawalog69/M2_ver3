@@ -32,17 +32,17 @@
  #include "params.h"
 
  
-void std_drv_ini();
+ERRORS std_drv_ini();
 // Globals
 //
 Uint16 LoopCount;
-
+ERRORS TRUBLE =  NO_ERR;
 //
 // Main
 // 
 void main(void)
 {
-   std_drv_ini();
+    TRUBLE |= std_drv_ini();
     // Enable ADCINT1 in PIE
     //
     PieCtrlRegs.PIEIER1.bit.INTx1 = 1; // Enable INT 1.1 in the PIE
@@ -50,9 +50,10 @@ void main(void)
     EINT;          					   // Enable Global interrupt INTM
     ERTM;          					   // Enable Global realtime interrupt DBGM
 //---------------------
-App_InitAdc();
+TRUBLE |= App_InitAdc();
 DBG_Gpio_setup();
 
+TRUBLE |=   App_InitGpio( );
 //----------------
     //
     // Assumes ePWM1 clock is already enabled in InitSysCtrl();
@@ -67,12 +68,15 @@ DBG_Gpio_setup();
     //
     // Wait for ADC interrupt
     //
-    for(;;)
+    // for(;;) 
+    HOLD_EN();
+    while(TRUBLE == NO_ERR)
     {
         LoopCount++; 
         // DELAY_US(std_time_period);
         // blink_dbg(); 
     }
+    HOLD_OFF();
 }
 
 //------------------------------------------------------------------------------
@@ -192,7 +196,7 @@ DBG_Gpio_setup();
 
 
 //=========================
-void std_drv_ini(){
+ERRORS std_drv_ini(){
  //
     // Step 1. Initialize System Control:
     // PLL, WatchDog, enable Peripheral Clocks
@@ -245,7 +249,7 @@ void std_drv_ini(){
     InitAdc();  // For this example, init the ADC
     AdcOffsetSelfCal();
  
-
+    return NO_ERR;
 }
 //========================
 //

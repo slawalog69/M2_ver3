@@ -9,7 +9,7 @@
 
 
 //------------------------------------------------------------------------------
-void App_InitAdc(void)
+ERRORS App_InitAdc(void)
 {
     //
     // Configure ADC
@@ -110,7 +110,7 @@ void App_InitAdc(void)
 
 //================================
     EDIS;
-
+return NO_ERR;
 }
 
 Uint16 ConversionCount =0;
