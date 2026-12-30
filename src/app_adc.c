@@ -110,43 +110,105 @@ ERRORS App_InitAdc(void)
 
 //================================
     EDIS;
+
+// AdcRes = &AdcResult;
+    
 return NO_ERR;
 }
 
 Uint16 ConversionCount =0;
-Uint16 Voltage1[10];
-float Voltage2[10];
+volatile Uint16 *AdcRes;
+float Voltage2[12];
+Uint16 adc_val[12];
+
+typedef struct {
+    // #define len 512
+//  Uint16 rawVal[len]; 
+ Uint32 summ;
+ Uint16 CalibrZero;    
+
+}calibrStrct;
+
+calibrStrct PhC = { .summ =0};
+calibrStrct PhB = { .summ =0};
+Uint16 Start = 1025;
+#define  Shift_LRight  0
+#define REF_VAL (4096 >> Shift_LRight)
+#define K_TO_volt (3300.0f / REF_VAL) 
+
+#define simple_convert2volt(v) ((float)v * 3300.0f /4096.0f )
+#define convert2volt(v) ((float)v * K_TO_volt )
+
+// float convert2volt(int16 v){ 
+//     // return  (((float)v * 3300.0f)  /( REF_VAL)); //2048.0f); // mv
+//     return   ((float)v * K_TO_volt );   // mv
+// }
 
 //
-// adc_isr - 
+// adc_isr -
 //
-static Uint16 tCnt =100;
-__interrupt void
-adc_isr(void)
-{
-    Voltage1[ConversionCount] = AdcResult.ADCRESULT0;
-    Voltage2[ConversionCount] = ((float)AdcResult.ADCRESULT8 * 3.3f)  /4096.0f;
-    
-    //
-    // If 20 conversions have been logged, start over
-    //
-    if(++ConversionCount > 9)ConversionCount = 0;
-    // if(ConversionCount == 9)
-    // {        
-    // }
-    // else
-    // {
-    //     ConversionCount++;
-    // }
-    //
-    // Clear ADCINT1 flag reinitialize for next SOC
-    //
-    AdcRegs.ADCINTFLGCLR.bit.ADCINT1 = 1;
-    
-    PieCtrlRegs.PIEACK.all = PIEACK_GROUP1;   // Acknowledge interrupt to PIE
-    if(tCnt)tCnt--; else{
-blink_dbg(); tCnt =100;
+static Uint16 tCnt = 100;
+__interrupt void adc_isr(void) {
+
+  // Voltage1[ConversionCount] = AdcResult.ADCRESULT0;
+  if (Start == 0) {
+    AdcRes = &AdcResult.ADCRESULT0;
+    for (int i = 0; i < 12; i++) {
+      adc_val[i] = *AdcRes;
+      AdcRes++;
+      Voltage2[i] = simple_convert2volt(adc_val[i]); //  ((float)(adc_val[i] ) * 3.3f)  /4096.0f;
     }
-    return;
+  } else {
+    if (Start > 1) {
+      PhC.summ += (AdcResult.ADCRESULT0 >> Shift_LRight);
+      PhB.summ += (AdcResult.ADCRESULT1 >> Shift_LRight);
+      Start--;
+    } else if (Start == 1) { /**/
+      PhB.CalibrZero = PhB.summ >> 10;  //  x/512
+      PhC.CalibrZero = PhC.summ >> 10;  //  x/512
+      Start = 0;
+    }
+  }
+  // Voltage2[ConversionCount] = ((float)AdcResult.ADCRESULT1 * 3.3f)  /4096.0f;
+  //
+  // If 20 conversions have been logged, start over
+  //
+  if (++ConversionCount > 9)  ConversionCount = 0;
+  // if(ConversionCount == 9)
+  // {
+  // }
+  // else
+  // {
+  //     ConversionCount++;
+  // }
+  //
+  // Clear ADCINT1 flag reinitialize for next SOC
+  //
+  AdcRegs.ADCINTFLGCLR.bit.ADCINT1 = 1;
+  PieCtrlRegs.PIEACK.all = PIEACK_GROUP1; // Acknowledge interrupt to PIE
+  if (tCnt) tCnt--;
+  else {  blink_dbg();  tCnt = 100;  }
+  return;
 }
+//==================  JCE700_EVA\Hall QN-C15S  ===========
+
+#define ALL_RANGE 2000.0f // mV
+#define RATED_CURR 700.0f // A
+#define k_MAP (RATED_CURR/ALL_RANGE)
+
+
+void GetAmper (float *ic, float *ib){
+ if (Start) return;   
+ int16 NowVal = 1;// (adc_val[0] >> Shift_LRight)- PhC.CalibrZero;
+ *ic = convert2volt(NowVal)* k_MAP; //RATED_CURR/ALL_RANGE;
+
+NowVal = (adc_val[1] >> Shift_LRight)- PhB.CalibrZero;
+ *ib = convert2volt(NowVal)* k_MAP;    
+}
+
+
+
+
+
+
 

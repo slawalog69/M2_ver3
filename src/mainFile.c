@@ -37,6 +37,9 @@ ERRORS std_drv_ini();
 //
 Uint16 LoopCount;
 ERRORS TRUBLE =  NO_ERR;
+
+float iC;
+float iB;
 //
 // Main
 // 
@@ -47,8 +50,6 @@ void main(void)
     //
     PieCtrlRegs.PIEIER1.bit.INTx1 = 1; // Enable INT 1.1 in the PIE
     IER |= M_INT1; 					   // Enable CPU Interrupt 1
-    EINT;          					   // Enable Global interrupt INTM
-    ERTM;          					   // Enable Global realtime interrupt DBGM
 //---------------------
 TRUBLE |= App_InitAdc();
 DBG_Gpio_setup();
@@ -65,16 +66,20 @@ TRUBLE |=   App_InitGpio( );
     EPwm1Regs.TBPRD 			= 0xFFFF;	// Set period for ePWM1
     EPwm1Regs.TBCTL.bit.CTRMODE	= 0;		// count up and start
 
+    EINT;          					   // Enable Global interrupt INTM
+    ERTM;          					   // Enable Global realtime interrupt DBGM
     //
     // Wait for ADC interrupt
     //
     // for(;;) 
     HOLD_EN();
+
     while(TRUBLE == NO_ERR)
     {
         LoopCount++; 
         // DELAY_US(std_time_period);
         // blink_dbg(); 
+        GetAmper (&iC, &iB);
     }
     HOLD_OFF();
 }

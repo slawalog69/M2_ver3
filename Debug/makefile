@@ -4,7 +4,7 @@
 
 SHELL = cmd.exe
 
-CG_TOOL_ROOT := C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS
+CG_TOOL_ROOT := D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS
 
 GEN_OPTS__FLAG := 
 GEN_CMDS__FLAG := 
@@ -142,7 +142,7 @@ all: M2_v3.out
 # Tool invocations
 M2_v3.out: $(OBJS) $(CMD_SRCS) $(GEN_CMDS)
 	@echo 'C2000 Linker - building target: "$@"'
-	"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --define=_DEBUG --define=LARGE_MODEL -g --diag_suppress=10063 --diag_warning=225 --issue_remarks --verbose_diagnostics --quiet --abi=coffabi -z -m"M2_v3.map" --stack_size=0x200 --warn_sections -i"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/lib" -i"C:/ti/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include" -i"E:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/lib" -i"E:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/lib" -i"E:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/lib" --priority --reread_libs --issue_remarks --verbose_diagnostics --xml_link_info="M2_v3_linkInfo.xml" --entry_point=code_start --rom_model -o "M2_v3.out" $(ORDERED_OBJS)
+	"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/bin/cl2000" -v28 -ml -mt --float_support=fpu32 --define=_DEBUG --define=LARGE_MODEL -g --c99 --diag_suppress=10063 --diag_warning=225 --issue_remarks --verbose_diagnostics --quiet --abi=coffabi -z -m"M2_v3.map" --stack_size=0x200 --warn_sections -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/lib" -i"D:/TI/ccs2101/ccs/tools/compiler/ti-cgt-c2000_25.11.1.LTS/include" -i"D:/TI/C2000Ware_26_01_00_00/device_support/f2806x/common/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/IQmath/c28/lib" -i"D:/TI/C2000Ware_26_01_00_00/libraries/math/FPUfastRTS/c28/lib" --priority --reread_libs --issue_remarks --verbose_diagnostics --xml_link_info="M2_v3_linkInfo.xml" --entry_point=code_start --rom_model -o "M2_v3.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 
